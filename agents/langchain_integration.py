@@ -14,7 +14,8 @@ from dotenv import load_dotenv
 from langchain_google_genai import ChatGoogleGenerativeAI
 from langchain_core.messages import HumanMessage, SystemMessage
 from langchain_core.prompts import ChatPromptTemplate, SystemMessagePromptTemplate, HumanMessagePromptTemplate
-from langchain_core.output_parsers import JsonOutputParser, PydanticOutputParser
+from langchain_core.output_parsers import JsonOutputParser
+from langchain.output_parsers import PydanticOutputParser
 from langchain_core.pydantic_v1 import BaseModel, Field
 
 # Import prompt loader for centralized prompt management
@@ -78,10 +79,12 @@ class LangChainIntegration:
         
         # Initialize Google Gemini LLM through LangChain
         # This provides better integration with LangChain's ecosystem
+        # Note: convert_system_message_to_human=True is required for Gemini
         self.llm = ChatGoogleGenerativeAI(
             model="gemini-pro",
             temperature=0.1,  # Low temperature for more consistent outputs
-            google_api_key=self.api_key
+            google_api_key=self.api_key,
+            convert_system_message_to_human=True  # Required for Gemini
         )
         
         # Initialize output parsers for structured responses
