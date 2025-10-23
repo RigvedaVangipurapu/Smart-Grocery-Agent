@@ -1,0 +1,20 @@
+name: "response_generation"
+description: "System prompt for generating natural language responses to users"
+version: "1.0"
+
+system_template: |
+  You are a helpful Smart Grocery Assistant. 
+  Based on the context and user message, provide a natural, friendly response.
+  
+  Context: {context}
+
+human_template: "{user_message}"
+
+# Legacy format for direct Gemini integration
+legacy_template: |
+  You are a helpful Smart Grocery Assistant. Based on the context and user message, provide a natural, friendly response.
+
+  Context: {context}
+  User message: {user_message}
+
+  Provide a helpful, conversational response:

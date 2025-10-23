@@ -1,0 +1,276 @@
+﻿🧠 Project Title
+Smart Grocery Memory Agent (Multi-Agent MVP)
+________________
+
+
+🎯 Goal
+Build an AI-powered multi-agent grocery assistant that:
+1. Understands natural language and remembers what you bought and when.
+
+2. Maintains a smart shopping list you can add to, remove from, and view.
+
+3. Stores optional expiry information when available (“expires in a week”).
+
+4. Provides context-aware suggestions (“You’re at Target — might need milk”).
+
+5. Eventually connects to WhatsApp via Twilio, but for MVP use a simple web or chat interface.
+
+________________
+
+
+🧩 Key Features (MVP)
+   1. Conversational interface (chat-like, not keyword-driven).
+
+   2. Persistent memory — remembers past purchases and lists.
+
+   3. Multi-agent architecture — each agent has a clear responsibility.
+
+   4. Optional expiry field stored but not yet surfaced.
+
+   5. Structured database for persistence (SQLite).
+
+________________
+
+
+🧠 System Architecture Overview
+  
+
+
+
+________________
+
+
+🧩 Agent Responsibilities
+Agent
+	Description
+	Tools / Functions
+	Orchestrator Agent
+	Central router; decides which sub-agent should handle user input.
+	- route_message() based on intent classification
+	Memory Agent
+	Handles “I bought…” statements; logs purchases and expiry info.
+	- record_purchase()
+- get_recent_purchases()
+	Shopping List Agent
+	Manages to-do shopping list (add, remove, view).
+	- add_item()
+- remove_item()
+- show_list()
+	Reminder Agent (future)
+	Handles expiry reminders, notifications (not part of MVP).
+	- To be implemented later
+	________________
+
+
+🧱 Core Data Schema
+Table: purchases
+Column
+	Type
+	Example
+	Notes
+	id
+	int
+	1
+	Primary key
+	item
+	text
+	“milk”
+	
+
+	store
+	text
+	“Target”
+	Optional
+	date_purchased
+	datetime
+	“2025-10-17”
+	Auto or user-provided
+	expiry_date
+	datetime
+	“2025-10-24”
+	Optional
+	notes
+	text
+	“expires in a week”
+	Optional
+	Table: shopping_list
+Column
+	Type
+	Example
+	id
+	int
+	3
+	item
+	text
+	“coffee beans”
+	status
+	text
+	“pending” / “bought”
+	________________
+
+
+⚙️ Tech Stack (Recommended MVP Choices)
+Layer
+	Option
+	Pros
+	Cons
+	Recommendation
+	LLM Framework
+	CrewAI
+	Multi-agent ready, simple orchestration
+	Slightly newer
+	✅ Use for MVP
+	
+
+	LangGraph
+	Declarative flows, strong orchestration
+	Steeper learning curve
+	Good for v2
+	Database
+	SQLite
+	Lightweight, persistent
+	Local only
+	✅ Start here
+	Frontend
+	Streamlit
+	Quick chat UI
+	Not production-grade
+	✅ MVP UI
+	LLM API
+	OpenAI GPT-4o
+	Best natural conversation
+	Paid
+	✅ Use GPT-4o
+	Memory (future)
+	Chroma / Pinecone
+	Vector search for semantic recall
+	Setup overhead
+	Optional
+	Backend (future)
+	FastAPI
+	Needed for Twilio integration
+	Extra setup
+	Later phase
+	________________
+
+
+🧠 Example Conversation Flows
+1. Purchase Recording
+User: “I bought eggs and milk from Target yesterday.”
+→ Orchestrator sends to Memory Agent
+ → Memory Agent saves 2 rows with store=“Target” and date= yesterday
+→ Response: “Got it — logged eggs and milk purchased from Target.”
+________________
+
+
+2. Expiry Tracking
+User: “I bought bread that expires in a week.”
+→ Memory Agent parses time delta → saves expiry_date = today + 7 days
+→ Response: “Noted — bread expires next week.”
+________________
+
+
+3. Shopping List
+User: “Add coffee beans and honey to my list.”
+→ Orchestrator sends to Shopping List Agent
+ → Adds both items to shopping_list
+→ Response: “Added coffee beans and honey to your list.”
+________________
+
+
+4. Context-Aware Suggestion
+User: “I’m in Target.”
+→ Orchestrator routes to both Memory and List Agents
+ → Memory Agent: finds last Target purchases older than 2 weeks
+→ List Agent: merges suggestions
+→ Response: “You last got milk and yogurt here 3 weeks ago — might need those again.”
+________________
+
+
+🧩 Agent Communication Logic
+Step
+	Description
+	Example
+	1
+	Orchestrator parses message (intent detection using GPT).
+	Input: “Add eggs to my list.”
+	2
+	Routes message to correct agent.
+	→ Shopping List Agent
+	3
+	Agent executes its internal logic/tool.
+	add_item('eggs')
+	4
+	Agent returns structured response.
+	{status: success, message: "Added eggs."}
+	5
+	Orchestrator formats human response.
+	“Got it — added eggs to your list!”
+	________________
+
+
+🧮 Testing Checklist
+Scenario
+	Responsible Agent
+	Expected Outcome
+	“I bought apples.”
+	Memory
+	Record purchase
+	“Add eggs to my list.”
+	Shopping List
+	Add item
+	“Show my list.”
+	Shopping List
+	Display all items
+	“I’m in Target.”
+	Memory + Shopping List
+	Suggest old purchases
+	“I bought yogurt that expires in 10 days.”
+	Memory
+	Store expiry_date = +10 days
+	________________
+
+
+🚀 Phase Roadmap
+Phase
+	Description
+	Output
+	Phase 1 (MVP)
+	Multi-agent architecture + SQLite + Streamlit UI
+	Working local prototype
+	Phase 2
+	Add semantic recall via vector DB
+	More natural memory
+	Phase 3
+	Add Twilio WhatsApp connection (FastAPI)
+	Real chat experience
+	Phase 4
+	Add reminder/expiry agent
+	Automatic reminders
+	________________
+
+
+🧠 Developer Notes for Intern
+Each agent = one Python file/class. Keep functions modular.
+
+agents/
+  ├── orchestrator_agent.py
+  ├── memory_agent.py
+  ├── shopping_list_agent.py
+      1.       2. Orchestrator handles routing — use GPT to classify intent (“buy”, “add”, “show”, “store”).
+
+      3. Memory Agent stores/retrieves purchases; extract expiry via simple NLP pattern or LLM function call.
+
+      4. Use SQLite for persistence — commit on every write.
+
+      5. Store expiry field when user mentions time-based expiry (use timedelta).
+
+      6. Keep LLM prompts modular — define a prompt template for each agent.
+
+      7. Use natural responses — “Got it!”, “Here’s what I found”, etc.
+
+________________
+
+
+Would you like me to include a simple visual architecture diagram (boxes and arrows) for your document — something you can drop straight into Notion or a design doc for your intern?
+I can render it as an ASCII diagram or a Mermaid-style flowchart (perfect for documentation).

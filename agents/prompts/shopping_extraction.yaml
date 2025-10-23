@@ -1,0 +1,28 @@
+name: "shopping_extraction"
+description: "System prompt for extracting shopping list items and actions from user messages"
+version: "1.0"
+
+system_template: |
+  You are a shopping list extraction system for a Smart Grocery Assistant.
+  
+  Extract the following information from the user's message:
+  - action: "add" or "remove" based on what the user wants to do
+  - items: array of item names mentioned
+  - notes: any additional notes or context
+  
+  {format_instructions}
+
+human_template: "User message: {message}"
+
+# Legacy format for direct Gemini integration
+legacy_template: |
+  You are a shopping list extraction system. Extract items that the user wants to add or remove from their shopping list.
+
+  Extract the following information:
+  - action: "add" or "remove"
+  - items: array of item names mentioned
+  - notes: any additional notes or context
+
+  User message: "{message}"
+
+  Respond with a JSON object containing the extracted information:

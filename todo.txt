@@ -1,0 +1,245 @@
+# Smart Grocery Memory Agent - Project Todo List
+# ================================================
+# Last Updated: [Auto-updated as we progress]
+# Project Status: Planning Phase
+
+## 📋 Project Overview
+Building an AI-powered multi-agent grocery assistant with:
+- Natural language understanding
+- Persistent memory for purchases
+- Smart shopping list management
+- Optional expiry tracking
+- Context-aware suggestions
+
+## 🔑 Prerequisites & Required Information
+**IMPORTANT: Please provide the following before starting development:**
+
+### API Keys & Credentials
+- [x] **Google Gemini API Key** - Required for LLM functionality ✅ PROVIDED
+  - Get from: https://makersuite.google.com/app/apikey
+  - Note: Free tier available with usage limits
+
+### Development Environment
+- [ ] **Python Version** - Confirm you have Python 3.8+ installed
+  - Check with: `python --version`
+- [ ] **Package Manager** - Confirm pip is available
+  - Check with: `pip --version`
+
+### Optional (for future phases)
+- [ ] **Twilio Account** - For WhatsApp integration (Phase 3)
+  - Account SID and Auth Token
+  - WhatsApp Sandbox credentials
+- [ ] **Vector Database** - For enhanced memory (Phase 2)
+  - Chroma DB (local) or Pinecone (cloud) credentials
+
+### System Requirements
+- [ ] **Operating System** - Confirm compatibility
+  - Windows 10+, macOS 10.14+, or Linux
+- [ ] **Storage Space** - At least 1GB free space
+- [ ] **Internet Connection** - Required for API calls
+
+### Development Tools (Recommended)
+- [ ] **Code Editor** - VS Code, PyCharm, or similar
+- [ ] **Git** - For version control (optional but recommended)
+- [ ] **Terminal/Command Line** - For running commands
+
+**Once you provide the Gemini API key, we can start with the first task!**
+
+## 🎯 Phase 1: MVP Development (Current Focus)
+### Core Infrastructure
+- [x] 1.1 Set up project directory structure
+  - [x] Create agents/ folder for agent modules
+  - [x] Create database/ folder for SQLite files
+  - [x] Create frontend/ folder for Streamlit UI
+  - [x] Create tests/ folder for test suite
+  - [x] Create requirements.txt with dependencies
+
+- [x] 1.2 Database Setup
+  - [x] Create SQLite database schema
+  - [x] Implement purchases table (id, item, store, date_purchased, expiry_date, notes)
+  - [x] Implement shopping_list table (id, item, status)
+  - [x] Create database connection utilities
+  - [x] Add database initialization script
+
+### Agent Development
+- [x] 1.3 Orchestrator Agent
+  - [x] Create orchestrator_agent.py
+  - [x] Implement intent classification using LangChain + Gemini
+  - [x] Implement message routing logic
+  - [x] Add conversation flow management
+  - [ ] Test routing accuracy
+
+- [x] 1.4 Memory Agent
+  - [x] Create memory_agent.py
+  - [x] Implement record_purchase() function
+  - [x] Implement get_recent_purchases() function
+  - [x] Add expiry date parsing logic
+  - [x] Add purchase history queries
+  - [ ] Test purchase recording and retrieval
+
+- [x] 1.5 Shopping List Agent
+  - [x] Create shopping_list_agent.py
+  - [x] Implement add_item() function
+  - [x] Implement remove_item() function
+  - [x] Implement show_list() function
+  - [x] Add item status management
+  - [ ] Test list operations
+
+### LLM Integration
+- [x] 1.6 LangChain Integration (upgraded from basic Gemini)
+  - [x] Set up Google Gemini API configuration via LangChain
+  - [x] Create prompt templates for each agent using LangChain
+  - [x] Implement function calling for structured responses using Pydantic models
+  - [x] Add API error handling
+  - [ ] Test LLM responses
+
+### User Interface
+- [ ] 1.7 Streamlit Frontend
+  - [ ] Create main chat interface
+  - [ ] Implement message history display
+  - [ ] Add input handling and validation
+  - [ ] Create shopping list display component
+  - [ ] Add purchase history view
+  - [ ] Style the interface for better UX
+
+### Core Features Implementation
+- [ ] 1.8 Purchase Recording Flow
+  - [ ] "I bought X from Y" → Memory Agent
+  - [ ] Parse store information
+  - [ ] Handle date parsing (yesterday, last week, etc.)
+  - [ ] Store in database
+  - [ ] Confirm to user
+
+- [ ] 1.9 Expiry Tracking Flow
+  - [ ] "I bought X that expires in Y days/weeks" → Memory Agent
+  - [ ] Parse time delta expressions
+  - [ ] Calculate expiry dates
+  - [ ] Store expiry information
+  - [ ] Confirm to user
+
+- [ ] 1.10 Shopping List Management Flow
+  - [ ] "Add X to my list" → Shopping List Agent
+  - [ ] "Remove X from my list" → Shopping List Agent
+  - [ ] "Show my list" → Shopping List Agent
+  - [ ] Handle multiple items in one request
+  - [ ] Update item status (pending/bought)
+
+- [ ] 1.11 Context-Aware Suggestions
+  - [ ] "I'm at Store X" → Both Memory and Shopping List Agents
+  - [ ] Query recent purchases from that store
+  - [ ] Cross-reference with current shopping list
+  - [ ] Generate intelligent suggestions
+  - [ ] Present suggestions to user
+
+### Testing & Quality Assurance
+- [ ] 1.12 Unit Testing
+  - [ ] Test each agent's functions individually
+  - [ ] Test database operations
+  - [ ] Test LLM integration
+  - [ ] Test conversation flows
+  - [ ] Add test data fixtures
+
+- [ ] 1.13 Integration Testing
+  - [ ] Test complete conversation flows
+  - [ ] Test agent communication
+  - [ ] Test UI functionality
+  - [ ] Test error scenarios
+  - [ ] Performance testing
+
+- [ ] 1.14 Error Handling
+  - [ ] Add comprehensive error handling
+  - [ ] Implement user-friendly error messages
+  - [ ] Add logging for debugging
+  - [ ] Handle edge cases gracefully
+  - [ ] Add input validation
+
+### Documentation & Deployment
+- [ ] 1.15 Documentation
+  - [ ] Create setup instructions
+  - [ ] Write user guide
+  - [ ] Document API endpoints
+  - [ ] Create developer documentation
+  - [ ] Add code comments
+
+- [ ] 1.16 MVP Deployment
+  - [ ] Create deployment script
+  - [ ] Test local deployment
+  - [ ] Create demo data
+  - [ ] Prepare for user testing
+  - [ ] Final MVP validation
+
+## 🚀 Phase 2: Enhanced Memory (Future)
+- [ ] 2.1 Vector Database Integration
+  - [ ] Set up Chroma or Pinecone
+  - [ ] Implement semantic search
+  - [ ] Add vector embeddings for purchases
+  - [ ] Improve memory recall
+
+- [ ] 2.2 Advanced Memory Features
+  - [ ] Pattern recognition in purchases
+  - [ ] Seasonal shopping suggestions
+  - [ ] Purchase frequency analysis
+  - [ ] Smart recommendations
+
+## 📱 Phase 3: WhatsApp Integration (Future)
+- [ ] 3.1 Backend API
+  - [ ] Set up FastAPI backend
+  - [ ] Create REST API endpoints
+  - [ ] Add authentication
+  - [ ] Implement webhook handling
+
+- [ ] 3.2 Twilio Integration
+  - [ ] Set up Twilio account
+  - [ ] Implement WhatsApp messaging
+  - [ ] Handle incoming messages
+  - [ ] Add message formatting
+
+## 🔔 Phase 4: Reminder System (Future)
+- [ ] 4.1 Reminder Agent
+  - [ ] Create reminder_agent.py
+  - [ ] Implement expiry date monitoring
+  - [ ] Add notification system
+  - [ ] Create reminder scheduling
+
+- [ ] 4.2 Notification Features
+  - [ ] Email notifications
+  - [ ] Push notifications
+  - [ ] WhatsApp reminders
+  - [ ] Smart timing algorithms
+
+## 📊 Current Status Summary
+- **Total Tasks**: 16 main categories, 80+ sub-tasks
+- **Completed**: 35+ sub-tasks (major progress!)
+- **In Progress**: 1 (Streamlit Frontend)
+- **Pending**: 45+ sub-tasks
+- **Next Priority**: Create Streamlit Frontend and test integration
+
+## 🔧 Technical Stack
+- **LLM Framework**: LangChain (MVP)
+- **Database**: SQLite
+- **Frontend**: Streamlit
+- **LLM API**: Google Gemini
+- **Backend**: Python (FastAPI for future phases)
+
+## 📝 Notes for New Team Members
+1. Start with Phase 1 tasks in order
+2. Each agent should be a separate Python file
+3. Use modular design for easy testing
+4. Follow the conversation flows in the requirements
+5. Test each feature thoroughly before moving to next
+6. Keep LLM prompts in separate template files
+7. Use natural, conversational responses
+8. Database should commit on every write operation
+9. ✅ **COMPLETED**: All code includes comprehensive comments explaining flow and functionality
+10. ✅ **COMPLETED**: Upgraded to LangChain framework for better LLM integration
+
+## 🐛 Known Issues
+- None yet (project just started)
+
+## 📞 Contact & Resources
+- Requirements Document: Smart Grocery Agent .txt
+- Project Repository: [To be created]
+- Documentation: [To be created]
+
+---
+*This todo list will be updated as we progress through the project. Each completed task should be marked with [x] and the date of completion.*
